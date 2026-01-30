@@ -1,0 +1,37 @@
+do you remember the design you helped me with with linear and rotational axis motors?
+there is another approach i would like to try now. i have ordered chosen both motors (xeryon xla-1 for linear motion and nema 9 or 11 stepper motor with embedded encoder for rotational motion) and delivery time will be about a month from now on. during that time i would like to start working on software which would control the motion of the motors. i would like to implement a logic that would define what sort of emission pattern is applied to surface based on a picture of treatment zone meaning no treatment spots emitted where there is no lession. for now i would like to keep 5% of lession surface that is fitting completely inside the treatment area contained by about 25mm diameter circle coverered by treatment spots that are emitted by fiber coupled laser mounted on a carriage on linear motor that emits treatment spots of 300 micron diameter. what would suffice for now in terms of project progress is a virtual representation of grid emitted based on a picture of a lession. can you help me with what steps i should take to achieve that goal
+1. ideally i would like to just input a picture of a lession from for example a phone camera and process it apropriatly so it can be processed by the logic - alternatively ideally in the future a camera is mounted on the carriage and can scan the surface for precise picture of the lession 2. the treatment grid is not raster in XY carhesian sense - it is based on two axis rotational and linear which are moving in a way that is shown in the picture i have attached. each grid point should have an area of a 300 micron circle. the distance from center-to-center should be calculated by the program so the aggregated emitted spot grid surface ratio to the total lession surface is as close to the percentage defined by the user as possible - for test purposes lets say it is 5%. 3. i want aggregated emitted spot grid surface to the total lession surface to be as close to 5% as possible - i want the spread of the points to be as uniform as possible. it should avoid spots overlap. 4. i would like both python based simulator and some way to export coordinates that motion system can follow in the future
+and?
+lets say this one is about 1 cm wide in y axis
+i want the movement to be folllowing: linear moving allowing for spot emission across the line then rotational moves a certain rotation then linear moves back allowing for spot emission and then rotation and so on and so on. secondly i provided you with new lession picture with treatment lession marked in white 
+the mechanism will be designed so that carriage moves along a line that passed through the treatment circle center. beside that the points need to be placed on axis that are spaced by a fixed degree for optimization purposes - the linear motor is able to move very fast and precise, rotational motor not so much and it will be holding more weight than linear one. thus i want as many points to be aligned on linear axises as possible and the linear movement axises to be spaced by the same degree
+ive had best manuakl results with 5 degree. lets say thats fixed for now but may be changed in the future
+lets say the carriage starts to the right. rotation movement should move clockwise. direction of linear movement is from right to left in the start and then apropriate to rotation movement. please generate an image with liasson with points on it are placed on graph with x and y axis visible similar to the animation ive sent in the start. 
+can you now generate an animation shown the points appearing on order as they would in practice i would like have the animation to be of 5s lenght
+i want the picture of the lession visible with aprorpiate transparency, i would like to see dotted lines where 5 degree rotational axis are so i can see points are placed on them. i would not like to see the blue lines between points as they seems to interfere with visibility
+i want the picture of the lesion to be more visible
+please test the process with this lesion
+do that all
+i want the axis the linear motor is moving across to be highlighted. beside that i also want the rotational movement to take some time to simulate movement and not be instant
+i believe the highlighted axis is not correct, based on my observation its mirrored by Y
+please double check the animation, last change unfortunetly made the animation show points incorrectly as it seems the animation shown most of them appearing on axis angle 0 degrees which is incorrect
+now generate files for this lession
+when making the animation please consider that the motion between treatment spots when moving lineary is not instant, i would like to have the red dot representing the carriage with laser fiber moving realsitic so no instant movement to points. please make the movement fluent but make the red dot stop for brief moment and make it flash when it is supposed to emit treatment spot
+redo the animation for previous 2 lesions
+good,  generate the files for this liason
+good job enogu hfor today we will be back to this topic soon
+please generate files for this lesion
+thank now do this lesion
+the lession is 2 cm wide, please redo the files
+ok now lets something harder, in following picture you have two masks - i would like a different percentage of treatment spot coverage in relation to mask surface for the two masks. i would like 10% coverage for white mask and 5% coverage for green mask. 
+now do this lesion, 20% coverage for blue, 10% for white, 5 % for green mask. generate additonal gif animation that overlay final grid emission animation over picture of lession without mask
+do b
+ ok now do this lesion
+two things about this ive noticed - the lession is 2cm wide so it will fit into devices aperture ie motion set available ranges. secondly i noticed when there are multiple masks the points are generated on one mask of a color only - i would like the program to recongnize multiple instances of masks and design emission aproprietly not only single one
+do the option b option but to avoid interference and additional work please discard masks that are smaller than 1% of total mask surface. the whjole lesion is about 20mm wide
+i believe scaling of the picture is not right, so the treatment spots are outside their purposed mask. pelase double check that
+now the animation is incorrect, the points are appearing coutner clockwise instead of clockwise. beside that i believe lesion is incorrectly scaled so points are out of intended boudaries when overlaid over lesion picture
+where files
+redo with those files
+i need this of graph for this lession, with different mask and their treatment spots easily readable from chart
+WHERE PICTURE

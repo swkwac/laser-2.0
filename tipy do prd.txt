@@ -1,0 +1,78 @@
+<conversation_summary>
+
+<decisions>
+1. Docelowym użytkownikiem systemu jest lekarz; produkt ma charakter kliniczno-techniczny.
+2. MVP realizuje liniowy flow: upload obrazu → podanie skali (szerokość zmiany w mm) → rysowanie maski → generacja siatki → animacja → akceptacja/nowa iteracja.
+3. % pokrycia definiowany przez użytkownika (zakres 3–20%) oznacza procent powierzchni maski pokrytej sumą pól spotów.
+4. Spoty nie mogą się nakładać; dopuszczalne jest stykanie się ich granic; rozmieszczenie ma być możliwie równomierne.
+5. Średnica spotu jest stała i traktowana jako parametr techniczny urządzenia, powiązany z powierzchnią kliniczną spotu (mm²).
+6. Użytkownik ręcznie rysuje maskę w postaci edytowalnego wielokąta; w przyszłości możliwa automatyczna segmentacja.
+7. Obsługiwane są wiele masek, filtrowane są maski <3% apertury; pozostałe tworzą union mask.
+8. Punkty generowane są per maska, ale wzdłuż globalnych średnic oddalonych co 5°, wspólnych dla całego pola zabiegowego.
+9. Globalny punkt odniesienia (global reference point) liczony jest w 2D w mm po skalowaniu; przewidziany fallback, jeśli wypada poza maską.
+10. Kolejność emisji odpowiada ruchowi mechaniki: ruch liniowy wzdłuż średnicy → krok obrotowy → kolejna średnica; maski są przeplatane.
+11. Animacja w MVP jest poglądowa (sekwencja, nie czas rzeczywisty) z kontrolami play/pause/reset.
+12. UI prezentuje overlay punktów, legendę/wykres oraz krótkie podsumowanie liczbowe przed akceptacją.
+13. Kryteria blokujące: >5% punktów poza maską lub overlap; w takich przypadkach system proponuje korektę.
+14. Akceptacja planu powoduje jego zablokowanie (final/locked); dalsze zmiany tworzą nową iterację.
+15. Każda zmiana parametru wejściowego powoduje pełne przeliczenie downstream, z zachowaniem historii iteracji.
+16. Logowanie obejmuje wszystkie iteracje (accepted/rejected), parametry wejściowe, metryki i fallbacki.
+17. Eksport w MVP obejmuje obraz z overlayem (PNG/JPG) oraz dane strukturalne (JSON).
+18. Wprowadzono wersjonowanie iteracji (iteration_id, parent_id).
+19. Przewidziano tryb demo z danymi przykładowymi, watermarkiem i bez możliwości akceptacji klinicznej.
+20. Tryb debug/advanced view istnieje wyłącznie poza wersją kliniczną (flaga środowiskowa).
+</decisions>
+
+<matched_recommendations>
+1. Jednoznaczna definicja matematyczna % pokrycia i zasad braku overlapu.
+2. Wydzielenie parametrów sprzętowych (średnica spotu, krok obrotowy) jako jawnych, ale niekoniecznie edytowalnych.
+3. Separacja etapów: generacja punktów vs. planowanie kolejności emisji.
+4. Przeliczanie wszystkich metryk w jednostkach rzeczywistych (mm, mm²).
+5. Transparentne komunikaty o degradacji jakości (coverage osiągnięte vs zadane).
+6. Globalna, spójna semantyka wizualna (kolory masek, gradient kolejności).
+7. Stabilny kontrakt wejścia/wyjścia (obraz + parametry → punkty + animacja + metadane).
+8. Logowanie i wersjonowanie jako fundament pod walidację i certyfikację.
+9. Pełna invalidacja downstream przy zmianach wejściowych.
+10. Wczesne uwzględnienie trybu demo i debug w PRD.
+</matched_recommendations>
+
+<prd_planning_summary>
+**a. Główne wymagania funkcjonalne**
+- Upload obrazu zmiany skórnej i ręczne podanie skali (mm).
+- Interaktywne rysowanie i edycja masek wielokątnych.
+- Automatyczna filtracja masek <3% apertury i budowa union mask.
+- Generacja siatki spotów bez overlapu, zgodnie z zadanym % pokrycia.
+- Rozmieszczenie punktów wzdłuż globalnych średnic co 5°, z korektą brzegową.
+- Wizualizacja: overlay punktów, wykres/legenda, animacja sekwencji emisji.
+- Walidacja planu, komunikaty błędów i propozycje korekt.
+- Akceptacja planu (lock) lub generacja nowej iteracji.
+- Eksport wyników i logowanie iteracji.
+
+**b. Kluczowe historie użytkownika**
+- Lekarz wgrywa zdjęcie, definiuje skalę i rysuje maskę pola zabiegowego.
+- Lekarz ustawia % pokrycia i generuje plan emisji.
+- Lekarz wizualnie weryfikuje siatkę i animację.
+- Lekarz akceptuje plan lub modyfikuje parametry i generuje nową iterację.
+- Użytkownik (R&D) analizuje logi i eksportowane dane.
+
+**c. Kryteria sukcesu**
+- ≥95% punktów wewnątrz maski.
+- Brak overlapu spotów.
+- Osiągnięte pokrycie możliwie bliskie zadanemu (z raportowaniem różnicy).
+- Czytelność i jednoznaczność wizualizacji dla lekarza.
+- Deterministyczność wyników przy tych samych danych wejściowych.
+
+**d. Obszary wymagające dalszego doprecyzowania**
+- Integracja mapowania image → device w przyszłości.
+- Dokładne parametry kinematyczne animacji w wersjach post-MVP.
+- Wymagania regulacyjne i formalne testy/metryki po MVP.
+</prd_planning_summary>
+
+<unresolved_issues>
+1. Brak zdefiniowanych formalnych testów regresji i datasetu referencyjnego (świadomie poza MVP).
+2. Brak decyzji o architekturze backendowej / przechowywaniu danych długoterminowo.
+3. Przyszła strategia automatycznej segmentacji i jej walidacji klinicznej.
+4. Wymagania regulacyjne (CE/MDR) – odłożone na kolejny etap.
+</unresolved_issues>
+
+</conversation_summary>
